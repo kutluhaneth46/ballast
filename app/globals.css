@@ -1,0 +1,164 @@
+/* Layout, card and form patterns adapted from Mosaic Lite by Cruip (GPL), retuned for Ballast. */
+@import "tailwindcss";
+
+@plugin "@tailwindcss/forms" {
+  strategy: base;
+}
+
+@custom-variant sidebar-expanded (&:is(.sidebar-expanded *));
+
+@theme {
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-xs: 0 1px 1px 0 rgb(11 31 51 / 0.05), 0 1px 2px 0 rgb(11 31 51 / 0.03);
+  --shadow-sm: 0 1px 1px 0 rgb(11 31 51 / 0.06), 0 2px 6px 0 rgb(11 31 51 / 0.04);
+
+  --color-paper: #f3efe6;
+  --color-paper-2: #ebe5d8;
+  --color-card: #fffdf8;
+  --color-rule: #e2dbcc;
+  --color-rule-2: #cfc6b3;
+
+  --color-navy-950: #06121f;
+  --color-navy-900: #0b1f33;
+  --color-navy-800: #12304c;
+  --color-navy-700: #1b4266;
+  --color-navy-600: #2a5a86;
+  --color-navy-500: #4a77a2;
+  --color-navy-400: #7b9cbd;
+  --color-navy-300: #a9bfd4;
+  --color-navy-200: #cfdbe7;
+  --color-navy-100: #e6edf4;
+
+  --color-ink: #14212e;
+  --color-ink-2: #3e4c59;
+  --color-ink-3: #6b7783;
+
+  --color-plim-700: #9d241e;
+  --color-plim-600: #b82d25;
+  --color-plim-500: #cf3b2f;
+  --color-plim-100: #f8dfdb;
+  --color-plim-50: #fcefed;
+
+  --color-brass-700: #7d6223;
+  --color-brass-600: #9a7a2e;
+  --color-brass-500: #b8933d;
+  --color-brass-100: #f3e8cc;
+
+  --color-sea-700: #1f5a5d;
+  --color-sea-600: #2a7275;
+  --color-sea-500: #3a8b8d;
+  --color-sea-100: #d9ecea;
+}
+
+html {
+  background: var(--color-paper);
+}
+body {
+  @apply font-sans antialiased bg-paper text-ink-2;
+  font-feature-settings: "tnum" 1;
+}
+[dir="rtl"] body {
+  font-family: var(--font-plex-ar), var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Typography */
+.h1 {
+  @apply text-4xl font-semibold tracking-tight text-ink;
+}
+.h2 {
+  @apply text-3xl font-semibold tracking-tight text-ink;
+}
+.h3 {
+  @apply text-xl font-semibold text-ink;
+}
+@media (width >= theme(--breakpoint-md)) {
+  .h1 {
+    @apply text-5xl;
+  }
+}
+.num {
+  @apply font-mono tabular-nums;
+}
+.eyebrow {
+  @apply text-xs uppercase tracking-[0.14em] font-semibold text-brass-700;
+}
+
+/* Buttons */
+.btn,
+.btn-sm {
+  @apply font-medium text-sm inline-flex items-center justify-center border border-transparent rounded-lg leading-5 shadow-xs transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-60;
+}
+.btn {
+  @apply px-3.5 py-2;
+}
+.btn-sm {
+  @apply px-2.5 py-1;
+}
+.btn-ink {
+  @apply bg-navy-900 text-white hover:bg-navy-800;
+}
+.btn-red {
+  @apply bg-plim-600 text-white hover:bg-plim-700;
+}
+.btn-line {
+  @apply bg-card border-rule text-ink hover:border-rule-2;
+}
+
+/* Forms */
+.form-input,
+.form-select {
+  @apply bg-card border border-rule text-sm text-ink leading-5 py-2 px-3 shadow-xs rounded-lg placeholder-ink-3 focus:border-navy-500 focus:ring-0;
+}
+input[type="range"] {
+  accent-color: var(--color-plim-600);
+}
+
+/* Cards (Mosaic pattern) */
+.card {
+  @apply bg-card shadow-xs rounded-xl border border-rule/70;
+}
+.card-head {
+  @apply px-5 py-4 border-b border-rule/70 flex items-center justify-between gap-3;
+}
+.card-title {
+  @apply font-semibold text-ink;
+}
+.pill {
+  @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-4 whitespace-nowrap;
+}
+.pill-red {
+  @apply bg-plim-100 text-plim-700;
+}
+.pill-brass {
+  @apply bg-brass-100 text-brass-700;
+}
+.pill-sea {
+  @apply bg-sea-100 text-sea-700;
+}
+.pill-navy {
+  @apply bg-navy-100 text-navy-700;
+}
+
+/* chart paper behind the canvas */
+.chartpaper {
+  background-color: var(--color-paper);
+  background-image: linear-gradient(var(--color-rule) 1px, transparent 1px), linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+table.data th {
+  @apply text-[11px] uppercase tracking-wider font-semibold text-ink-3 px-3 py-2 text-start whitespace-nowrap bg-paper/60;
+}
+table.data td {
+  @apply px-3 py-2.5 border-t border-rule/60 whitespace-nowrap;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
