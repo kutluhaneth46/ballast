@@ -69,7 +69,7 @@ export default function Method() {
               <h2 className="card-title">{t.method.endpoints}</h2>
               <Attribution />
             </div>
-            <table className="data w-full text-sm">
+            <table className="data w-full text-sm table-fixed">
               <thead>
                 <tr>
                   <th>{t.method.thEndpoint}</th>
@@ -79,7 +79,7 @@ export default function Method() {
               <tbody>
                 {eps.map(([e, u]) => (
                   <tr key={e}>
-                    <td className="num text-[12px] text-ink whitespace-normal" dir="ltr">
+                    <td className="num text-[12px] text-ink whitespace-normal break-all w-[55%]" dir="ltr">
                       {e}
                     </td>
                     <td className="whitespace-normal">{u}</td>

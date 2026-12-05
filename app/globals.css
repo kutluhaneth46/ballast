@@ -85,6 +85,7 @@ body {
   @apply text-xs uppercase tracking-[0.14em] font-semibold text-brass-700;
 }
 
+@layer components {
 /* Buttons */
 .btn,
 .btn-sm {
@@ -140,6 +141,7 @@ input[type="range"] {
 .pill-navy {
   @apply bg-navy-100 text-navy-700;
 }
+}
 
 /* chart paper behind the canvas */
 .chartpaper {
@@ -148,11 +150,13 @@ input[type="range"] {
   background-size: 28px 28px;
 }
 
+@layer components {
 table.data th {
   @apply text-[11px] uppercase tracking-wider font-semibold text-ink-3 px-3 py-2 text-start whitespace-nowrap bg-paper/60;
 }
 table.data td {
   @apply px-3 py-2.5 border-t border-rule/60 whitespace-nowrap;
+}
 }
 
 .no-scrollbar::-webkit-scrollbar {
