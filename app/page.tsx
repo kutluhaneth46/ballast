@@ -6,7 +6,7 @@ import { SAMPLES, short } from "@/lib/config";
 
 function LoadLine() {
   return (
-    <svg viewBox="0 0 320 200" className="w-full h-auto" aria-hidden="true">
+    <svg style={{ direction: "ltr" }} viewBox="0 0 320 200" className="w-full h-auto" aria-hidden="true">
       <rect x="0" y="0" width="320" height="200" fill="#12304c" />
       <rect x="0" y="128" width="320" height="72" fill="#0b1f33" />
       <path d="M0 128 Q 40 120 80 128 T 160 128 T 240 128 T 320 128 V200 H0Z" fill="#06121f" opacity="0.6" />
